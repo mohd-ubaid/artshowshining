@@ -1,0 +1,1162 @@
+[
+  {
+    "id": "a1",
+    "image": "https://picsum.photos/seed/a1/600/400",
+    "title": "Desert Bloom",
+    "description": "A study of light over sand dunes after rainfall.",
+    "year": 2023,
+    "dimensions": "80 x 60 cm",
+    "medium": "Acrylic on canvas",
+    "hits": 124,
+    "price": 2500,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["desert", "light"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A1-2023-DB",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a1g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a1g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a1g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a1g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a1g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5NV6Rdv1a3I",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3JZ_D3ELwOQ",
+        "thumb": "",
+        "desc": "Color study"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=L_jWHffIx5E",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a2",
+    "image": "https://picsum.photos/seed/a2/600/400",
+    "title": "City at Dusk",
+    "description": "Warm reflections on glass facades as the sun sets.",
+    "year": 2021,
+    "dimensions": "100 x 70 cm",
+    "medium": "Oil on canvas",
+    "hits": 312,
+    "price": 4200,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["city", "sunset"],
+    "certificate": true,
+    "framed": true,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A2-2021-CAD",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a2g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a2g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a2g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a2g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a2g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=fRh_vgS2dFE",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Color study"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=60ItHLz5WEA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a3",
+    "image": "https://picsum.photos/seed/a3/600/400",
+    "title": "Coral Memory",
+    "description": "Abstract textures inspired by reef topologies.",
+    "year": 2024,
+    "dimensions": "90 x 90 cm",
+    "medium": "Mixed media",
+    "hits": 88,
+    "price": 3800,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["coral", "abstract"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Square",
+    "weightKg": null,
+    "sku": "A3-2024-CM",
+    "visibility": "Public",
+    "category": "Mixed Media",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a3g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a3g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a3g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a3g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a3g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=09R8_2nJtjg",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=pRpeEdMmmQ0",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=uelHwf8o7_U",
+        "thumb": "",
+        "desc": "Color study"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=34Na4j8AVgA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a4",
+    "image": "https://picsum.photos/seed/a4/600/400",
+    "title": "Palm Shadows",
+    "description": "Minimal palm silhouettes over stucco walls.",
+    "year": 2022,
+    "dimensions": "60 x 45 cm",
+    "medium": "Gouache on paper",
+    "hits": 205,
+    "price": 1800,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["palms", "minimal"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Portrait",
+    "weightKg": null,
+    "sku": "A4-2022-PS",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a4g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a4g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a4g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a4g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a4g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YVkUvmDQ3HY",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ktvTqknDobU",
+        "thumb": "",
+        "desc": "Color study"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=uelHwf8o7_U",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kOkQ4T5WO9E",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a5",
+    "image": "https://picsum.photos/seed/a5/600/400",
+    "title": "Blue Hour Marina",
+    "description": "Boats resting under cobalt skies.",
+    "year": 2020,
+    "dimensions": "120 x 80 cm",
+    "medium": "Oil on canvas",
+    "hits": 167,
+    "price": 4600,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["marina", "blue-hour"],
+    "certificate": true,
+    "framed": true,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A5-2020-BHM",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a5g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a5g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a5g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a5g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a5g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=fLexgOxsZu0",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3tmd-ClpJxA",
+        "thumb": "",
+        "desc": "Color study"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=lp-EO5I60KA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=GDpmVUEjagg",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a6",
+    "image": "https://picsum.photos/seed/a6/600/400",
+    "title": "Wadi Lines",
+    "description": "Linework mapping seasonal river paths.",
+    "year": 2023,
+    "dimensions": "50 x 70 cm",
+    "medium": "Ink on paper",
+    "hits": 56,
+    "price": 1200,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["wadi", "lines"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Portrait",
+    "weightKg": null,
+    "sku": "A6-2023-WL",
+    "visibility": "Public",
+    "category": "Drawing",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a6g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a6g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a6g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a6g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a6g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=RubBzkZzpUA",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ktvTqknDobU",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SlPhMPnQ58k",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YykjpeuMNEk",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a7",
+    "image": "https://picsum.photos/seed/a7/600/400",
+    "title": "Oasis Whisper",
+    "description": "Soft gradients capturing cool shade and water.",
+    "year": 2019,
+    "dimensions": "70 x 70 cm",
+    "medium": "Watercolor",
+    "hits": 420,
+    "price": 1400,
+    "currency": "AED",
+    "availability": "Sold",
+    "tags": ["oasis", "gradients"],
+    "certificate": true,
+    "framed": true,
+    "orientation": "Square",
+    "weightKg": null,
+    "sku": "A7-2019-OW",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a7g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a7g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a7g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a7g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a7g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PMivT7MJ41M",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3AtDnEC4zak",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=papuvlVeZg8",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=euCqAq6BRa4",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=7wtfhZwyrcc",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a8",
+    "image": "https://picsum.photos/seed/a8/600/400",
+    "title": "Dhow Sails",
+    "description": "Geometric repetition of traditional sails.",
+    "year": 2024,
+    "dimensions": "110 x 90 cm",
+    "medium": "Acrylic on canvas",
+    "hits": 74,
+    "price": 3600,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["dhow", "geometry"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A8-2024-DS",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a8g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a8g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a8g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a8g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a8g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=450p7goxZqg",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=IOuFEQ2v2z8",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ktvTqknDobU",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a9",
+    "image": "https://picsum.photos/seed/a9/600/400",
+    "title": "Pearl Diver",
+    "description": "Motion and bubbles in deep teal waters.",
+    "year": 2022,
+    "dimensions": "80 x 80 cm",
+    "medium": "Mixed media",
+    "hits": 98,
+    "price": 3000,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["pearl", "water"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Square",
+    "weightKg": null,
+    "sku": "A9-2022-PD",
+    "visibility": "Public",
+    "category": "Mixed Media",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a9g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a9g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a9g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a9g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a9g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=60ItHLz5WEA",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RubBzkZzpUA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3AtDnEC4zak",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a10",
+    "image": "https://picsum.photos/seed/a10/600/400",
+    "title": "Majlis Light",
+    "description": "Morning light through patterned screens.",
+    "year": 2021,
+    "dimensions": "60 x 60 cm",
+    "medium": "Gouache on paper",
+    "hits": 141,
+    "price": 1600,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["majlis", "light"],
+    "certificate": true,
+    "framed": true,
+    "orientation": "Square",
+    "weightKg": null,
+    "sku": "A10-2021-ML",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a10g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a10g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a10g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a10g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a10g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SlPhMPnQ58k",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3tmd-ClpJxA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=fLexgOxsZu0",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a11",
+    "image": "https://picsum.photos/seed/a11/600/400",
+    "title": "Falcon Trace",
+    "description": "Aerial arcs tracing a falcon’s glide.",
+    "year": 2023,
+    "dimensions": "100 x 60 cm",
+    "medium": "Acrylic on canvas",
+    "hits": 77,
+    "price": 3400,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["falcon", "motion"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A11-2023-FT",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a11g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a11g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a11g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a11g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a11g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YykjpeuMNEk",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=euCqAq6BRa4",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=GDpmVUEjagg",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a12",
+    "image": "https://picsum.photos/seed/a12/600/400",
+    "title": "Salt Flats",
+    "description": "Crystalline polygons under harsh sun.",
+    "year": 2020,
+    "dimensions": "120 x 90 cm",
+    "medium": "Oil on canvas",
+    "hits": 233,
+    "price": 4100,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["salt", "geometry"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A12-2020-SF",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a12g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a12g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a12g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a12g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a12g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RubBzkZzpUA",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=60ItHLz5WEA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a13",
+    "image": "https://picsum.photos/seed/a13/600/400",
+    "title": "Date Palms",
+    "description": "Pattern study in greens and golds.",
+    "year": 2018,
+    "dimensions": "90 x 70 cm",
+    "medium": "Watercolor",
+    "hits": 365,
+    "price": 1300,
+    "currency": "AED",
+    "availability": "Sold",
+    "tags": ["palms", "pattern"],
+    "certificate": true,
+    "framed": true,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A13-2018-DP",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a13g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a13g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a13g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a13g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a13g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=GDpmVUEjagg",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3JZ_D3ELwOQ",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PMivT7MJ41M",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a14",
+    "image": "https://picsum.photos/seed/a14/600/400",
+    "title": "Harbor Grid",
+    "description": "Abstracted docks and moorings in plan view.",
+    "year": 2024,
+    "dimensions": "110 x 110 cm",
+    "medium": "Mixed media",
+    "hits": 52,
+    "price": 3900,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["harbor", "grid"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Square",
+    "weightKg": null,
+    "sku": "A14-2024-HG",
+    "visibility": "Public",
+    "category": "Mixed Media",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a14g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a14g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a14g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a14g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a14g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=YykjpeuMNEk",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=7wtfhZwyrcc",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PMivT7MJ41M",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ktvTqknDobU",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a15",
+    "image": "https://picsum.photos/seed/a15/600/400",
+    "title": "Mirage",
+    "description": "Heat shimmer over empty roads.",
+    "year": 2019,
+    "dimensions": "80 x 50 cm",
+    "medium": "Gouache on paper",
+    "hits": 402,
+    "price": 1900,
+    "currency": "AED",
+    "availability": "Sold",
+    "tags": ["mirage", "road"],
+    "certificate": true,
+    "framed": true,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A15-2019-MIR",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a15g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a15g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a15g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a15g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a15g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=3tmd-ClpJxA",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=fRh_vgS2dFE",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=60ItHLz5WEA",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a16",
+    "image": "https://picsum.photos/seed/a16/600/400",
+    "title": "Stone Courtyard",
+    "description": "Quiet shade and textured masonry.",
+    "year": 2022,
+    "dimensions": "70 x 50 cm",
+    "medium": "Acrylic on canvas",
+    "hits": 128,
+    "price": 3100,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["stone", "courtyard"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Portrait",
+    "weightKg": null,
+    "sku": "A16-2022-SC",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a16g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a16g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a16g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a16g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a16g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=lp-EO5I60KA",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kOkQ4T5WO9E",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RubBzkZzpUA",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=34Na4j8AVgA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a17",
+    "image": "https://picsum.photos/seed/a17/600/400",
+    "title": "Market Rhythm",
+    "description": "Repeating awnings and stalls at dawn.",
+    "year": 2021,
+    "dimensions": "100 x 100 cm",
+    "medium": "Oil on canvas",
+    "hits": 211,
+    "price": 3700,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["market", "rhythm"],
+    "certificate": true,
+    "framed": true,
+    "orientation": "Square",
+    "weightKg": null,
+    "sku": "A17-2021-MR",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a17g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a17g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a17g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a17g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a17g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=GDpmVUEjagg",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5NV6Rdv1a3I",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3JZ_D3ELwOQ",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a18",
+    "image": "https://picsum.photos/seed/a18/600/400",
+    "title": "Seabed Echoes",
+    "description": "Sediment lines and micro-reliefs.",
+    "year": 2023,
+    "dimensions": "95 x 70 cm",
+    "medium": "Ink on paper",
+    "hits": 64,
+    "price": 1500,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["seabed", "lines"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A18-2023-SE",
+    "visibility": "Public",
+    "category": "Drawing",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a18g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a18g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a18g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a18g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a18g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3tmd-ClpJxA",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RubBzkZzpUA",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=7wtfhZwyrcc",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a19",
+    "image": "https://picsum.photos/seed/a19/600/400",
+    "title": "Arish Weave",
+    "description": "Palm-frond weaving patterns translated to paint.",
+    "year": 2020,
+    "dimensions": "90 x 60 cm",
+    "medium": "Acrylic on canvas",
+    "hits": 149,
+    "price": 3200,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["arish", "weave"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A19-2020-AW",
+    "visibility": "Public",
+    "category": "Painting",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a19g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a19g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a19g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a19g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a19g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PMivT7MJ41M",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=euCqAq6BRa4",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RubBzkZzpUA",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=fLexgOxsZu0",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kOkQ4T5WO9E",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  },
+  {
+    "id": "a20",
+    "image": "https://picsum.photos/seed/a20/600/400",
+    "title": "Red Crescent",
+    "description": "Curved planes with subtle texture overlays.",
+    "year": 2024,
+    "dimensions": "120 x 80 cm",
+    "medium": "Mixed media",
+    "hits": 71,
+    "price": 4000,
+    "currency": "AED",
+    "availability": "For Sale",
+    "tags": ["crescent", "texture"],
+    "certificate": true,
+    "framed": false,
+    "orientation": "Landscape",
+    "weightKg": null,
+    "sku": "A20-2024-RC",
+    "visibility": "Public",
+    "category": "Mixed Media",
+    "gallery": [
+      { "url": "https://picsum.photos/seed/a20g1/800/800", "desc": "Detail 1" },
+      { "url": "https://picsum.photos/seed/a20g2/800/800", "desc": "Detail 2" },
+      {
+        "url": "https://picsum.photos/seed/a20g3/800/800",
+        "desc": "Studio view"
+      },
+      { "url": "https://picsum.photos/seed/a20g4/800/800", "desc": "Framed" },
+      { "url": "https://picsum.photos/seed/a20g5/800/800", "desc": "Signature" }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=60ItHLz5WEA",
+        "thumb": "",
+        "desc": "Making-of"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3AtDnEC4zak",
+        "thumb": "",
+        "desc": "Time-lapse"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YykjpeuMNEk",
+        "thumb": "",
+        "desc": "Technique"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
+        "thumb": "",
+        "desc": "Artist notes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+        "thumb": "",
+        "desc": "Exhibition clip"
+      }
+    ]
+  }
+]

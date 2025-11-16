@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Artwork — Mobile Showcase</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bar">
+            <a class="btn-icon" href="#" aria-label="Share" title="Share">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.59 13.51L15.42 17.49M15.41 6.51L8.59 10.49" /></svg>
+            </a>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="safe hero-title glass"></div>
+        <section class="card glass" id="main-image"></section>
+        <section class="card glass" id="details"></section>
+        <section class="card glass" id="voiceover"></section>
+        <section class="card glass" id="images"></section>
+        <section class="card glass" id="videos"></section>
+        <section class="card glass" id="about"></section>
+        <section class="card glass" id="comments"></section>
+    </main>
+
+    <!-- Sticky CTA -->
+    <div class="cta">
+        <button class="btn">Inquire about this artwork</button>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+        <header class="glass">
+            <span id="lightboxTitle" class="muted"></span>
+            <a class="btn-icon" aria-label="Close" title="Close" href="#" onclick="closeLightbox()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+            </a>
+        </header>
+        <div class="stage"></div>
+    </div>
+
+    <!-- ========== Mustache ========== -->
+    <script src="https://unpkg.com/mustache@4.2.0/mustache.min.js"></script>
+
+
+    <script id="tpl-main-image" type="x-tmpl-mustache">
+  <figure class="main-image">
+    <a class="main-image-link" href="#" data-title="{{title}}">
+      <img src="{{src}}" alt="{{alt}}" />
+    </a>
+  </figure>
+    </script>
+
+    <!-- ========== Mustache Templates ========== -->
+
+    <script id="tpl-voiceover" type="x-tmpl-mustache">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M9 18V5a3 3 0 0 1 6 0v13" />
+            <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
+          </svg>
+          Hear it from horses mouth!
+        </h2>
+
+        <div class="voice">
+          <div class="audio-controls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button class="btn playpause" data-action="toggle">Play</button>
+            <button class="btn" data-action="stop">Stop</button>
+            <span class="muted time" style="font-size:13px">
+              <span class="pos">0:00</span> / <span class="dur">--:--</span>
+            </span>
+          </div>
+        </div>
+    </script>
+
+    <script id="tpl-hero" type="x-tmpl-mustache">
+    <h1>{{title}}</h1>
+
+        <div class="section-desc">
+      <p class="desc-text">{{text}}</p>
+      <button class="toggle" type="button" aria-expanded="false">See more</button>
+    </div>
+    </script>
+
+    <script id="tpl-section-desc" type="x-tmpl-mustache">
+    <div class="section-desc glass-soft">
+      <p class="desc-text">{{text}}</p>
+      <button class="toggle" type="button" aria-expanded="false">See more</button>
+    </div>
+    </script>
+
+    <script id="tpl-details" type="x-tmpl-mustache">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>
+      Painting Details
+    </h2>
+    <div class="details">
+      {{#pairs}}
+        <div class="chip glass-soft"><strong>{{label}}</strong><br/>{{value}}</div>
+      {{/pairs}}
+    </div>
+    </script>
+
+    <script id="tpl-gallery" type="x-tmpl-mustache">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l4-4 4 4 5-5 5 5"/></svg>
+      Image Gallery
+    </h2>
+    <div class="gallery-grid">
+      {{#gallery}}
+        <a class="thumb glass-soft" href="#" data-title="{{desc}}">
+          <img src="{{url}}" alt="{{desc}}" />
+        </a>
+      {{/gallery}}
+    </div>
+    </script>
+
+    <script id="tpl-videos" type="x-tmpl-mustache">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+      Video Gallery
+    </h2>
+    <div class="video-row">
+      {{#videos}}
+        <article class="video-card glass-soft" data-embed="{{embed}}" data-title="{{desc}}">
+          <div class="video-thumb">
+            <img src="{{thumb}}" alt="{{desc}}" />
+            <div class="play"><button>▶</button></div>
+          </div>
+          <div class="video-meta">{{desc}}</div>
+        </article>
+      {{/videos}}
+    </div>
+    </script>
+
+    <script id="tpl-artist" type="x-tmpl-mustache">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      About the Artist
+    </h2>
+    <div class="artist">
+      <div class="avatar glass-soft">
+        <img src="{{avatar}}" alt="Artist avatar" />
+      </div>
+      <div>
+        <strong>{{name}}</strong><br/>
+        <span class="muted">{{tagline}}</span>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">{{bio}}</p>
+    </script>
+
+    <script id="tpl-comments" type="x-tmpl-mustache">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+      Comments
+    </h2>
+    {{#comments}}
+      <div class="comment">
+        <div class="avatar glass-soft"><img src="{{avatar}}" alt="User"/></div>
+        <div>
+          <div class="bubble glass-soft">{{text}}</div>
+          <small class="muted">— {{author}} · {{ago}}</small>
+        </div>
+      </div>
+    {{/comments}}
+<form class="comment-form two-rows" onsubmit="return addComment(event)">
+    <div class="row basic">
+      <input class="input glass-soft" id="commentName"  placeholder="Your name" required />
+      <input class="input glass-soft" id="commentEmail" type="email" placeholder="Email (not published)" required />
+    </div>
+    <div class="row message">
+      <input class="input glass-soft" id="commentInput" placeholder="Add a comment…" required />
+      <button class="btn">Post</button>
+    </div>
+  </form>
+    </script>
+
+
+
+    <!-- App -->
+    <script src="env.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>

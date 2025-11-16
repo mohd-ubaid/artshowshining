@@ -1,0 +1,19 @@
+{
+  "logo": "/assets/brand/logo-light.svg",
+  "colors": {
+    "primary": "#1E7145",
+    "secondary": "#2B88D8",
+    "background": "#0B0F14",
+    "text": "#F2F6FC"
+  },
+  "header": {
+    "bg": "#0F1520",
+    "text": "#FFFFFF"
+  },
+  "footer": {
+    "bg": "#0D131C",
+    "text": "#B6C2CF"
+  },
+  "updatedAt": "2025-10-11T10:00:00Z",
+  "version": 3
+}

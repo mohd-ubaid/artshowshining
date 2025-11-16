@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "name": "Acrylic Paint Set",
+    "category": "Paints",
+    "quantity": 24,
+    "unit": "tubes",
+    "brand": "Winsor & Newton",
+    "supplier": "Art Central Supplies",
+    "reorderLevel": 6,
+    "lastRestocked": "2025-09-12"
+  },
+  {
+    "id": 2,
+    "name": "Oil Paint Set",
+    "category": "Paints",
+    "quantity": 18,
+    "unit": "tubes",
+    "brand": "Rembrandt",
+    "supplier": "Creative House Dubai",
+    "reorderLevel": 5,
+    "lastRestocked": "2025-07-05"
+  },
+  {
+    "id": 3,
+    "name": "Canvas Board 60x80cm",
+    "category": "Canvas",
+    "quantity": 30,
+    "unit": "pcs",
+    "brand": "Royal Talens",
+    "supplier": "Art Materials UAE",
+    "reorderLevel": 10,
+    "lastRestocked": "2025-10-03"
+  },
+  {
+    "id": 4,
+    "name": "Canvas Roll 10m",
+    "category": "Canvas",
+    "quantity": 2,
+    "unit": "rolls",
+    "brand": "Liquitex",
+    "supplier": "Stationery Express",
+    "reorderLevel": 1,
+    "lastRestocked": "2025-08-22"
+  },
+  {
+    "id": 5,
+    "name": "Gesso Primer 1L",
+    "category": "Mediums",
+    "quantity": 5,
+    "unit": "bottles",
+    "brand": "Pebeo",
+    "supplier": "Art Avenue",
+    "reorderLevel": 2,
+    "lastRestocked": "2025-09-20"
+  },
+  {
+    "id": 6,
+    "name": "Varnish Gloss 500ml",
+    "category": "Mediums",
+    "quantity": 3,
+    "unit": "bottles",
+    "brand": "Liquitex",
+    "supplier": "Art Avenue",
+    "reorderLevel": 2,
+    "lastRestocked": "2025-09-25"
+  },
+  {
+    "id": 7,
+    "name": "Flat Brushes Set (5)",
+    "category": "Brushes",
+    "quantity": 15,
+    "unit": "sets",
+    "brand": "Da Vinci",
+    "supplier": "Creative House Dubai",
+    "reorderLevel": 5,
+    "lastRestocked": "2025-08-14"
+  },
+  {
+    "id": 8,
+    "name": "Round Brushes Set (6)",
+    "category": "Brushes",
+    "quantity": 10,
+    "unit": "sets",
+    "brand": "Princeton",
+    "supplier": "Art Hub UAE",
+    "reorderLevel": 3,
+    "lastRestocked": "2025-09-18"
+  },
+  {
+    "id": 9,
+    "name": "Palette Knives",
+    "category": "Tools",
+    "quantity": 12,
+    "unit": "pcs",
+    "brand": "RGM Italy",
+    "supplier": "Art Central Supplies",
+    "reorderLevel": 4,
+    "lastRestocked": "2025-08-08"
+  },
+  {
+    "id": 10,
+    "name": "Mixing Palette (Plastic)",
+    "category": "Tools",
+    "quantity": 25,
+    "unit": "pcs",
+    "brand": "Generic",
+    "supplier": "Stationery Express",
+    "reorderLevel": 8,
+    "lastRestocked": "2025-09-28"
+  },
+  {
+    "id": 11,
+    "name": "Sketchbook A4 120gsm",
+    "category": "Papers",
+    "quantity": 50,
+    "unit": "books",
+    "brand": "Canson",
+    "supplier": "Art Materials UAE",
+    "reorderLevel": 15,
+    "lastRestocked": "2025-10-02"
+  },
+  {
+    "id": 12,
+    "name": "Watercolor Paper Pad A3",
+    "category": "Papers",
+    "quantity": 20,
+    "unit": "pads",
+    "brand": "Fabriano",
+    "supplier": "Art Hub UAE",
+    "reorderLevel": 5,
+    "lastRestocked": "2025-09-10"
+  },
+  {
+    "id": 13,
+    "name": "Masking Tape",
+    "category": "Accessories",
+    "quantity": 40,
+    "unit": "rolls",
+    "brand": "3M",
+    "supplier": "OfficeOne",
+    "reorderLevel": 10,
+    "lastRestocked": "2025-09-30"
+  },
+  {
+    "id": 14,
+    "name": "Fixative Spray 400ml",
+    "category": "Finishing",
+    "quantity": 8,
+    "unit": "cans",
+    "brand": "Krylon",
+    "supplier": "Art Central Supplies",
+    "reorderLevel": 3,
+    "lastRestocked": "2025-09-17"
+  },
+  {
+    "id": 15,
+    "name": "Charcoal Sticks (Box)",
+    "category": "Drawing",
+    "quantity": 10,
+    "unit": "boxes",
+    "brand": "Faber-Castell",
+    "supplier": "Art Hub UAE",
+    "reorderLevel": 3,
+    "lastRestocked": "2025-09-15"
+  }
+]

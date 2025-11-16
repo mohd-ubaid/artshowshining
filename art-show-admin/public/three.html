@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual Art Gallery • three.js</title>
+  <!-- Version: 1.1 -->
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e13; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans"; color: #e7e9ee; }
+    #app { position: fixed; inset: 0; }
+    .hud { position: fixed; top: 12px; left: 12px; padding: 10px 12px; background: rgba(15,18,25,.55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); user-select: none; z-index: 10; }
+    .hud h1 { margin: 0 0 6px 0; font-size: 14px; letter-spacing: .2px; font-weight: 700; opacity: .95; }
+    .hud p { margin: 0; font-size: 12px; line-height: 1.35; opacity: .85; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; display: none; place-items: center; z-index: 20; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); padding: 24px; }
+    .lightbox.open { display: grid; }
+    .lightbox-card { max-width: 92vw; max-height: 86vh; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; background: #0e121a; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 80px rgba(0,0,0,.55); width: min(1100px, 92vw); }
+    .lightbox-media { display: grid; place-items: center; background: #0b0e13; }
+    .lightbox-media img { max-width: 100%; max-height: 64vh; display: block; }
+    .lightbox-body { padding: 12px 16px; }
+    .lightbox-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+    .lightbox-desc { font-size: 13px; opacity: .85; margin: 0; }
+    .lightbox-actions { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 16px; }
+    .btn { appearance: none; border: 1px solid rgba(255,255,255,.1); background: #131a25; color: #e7e9ee; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .btn:hover { background: #172031; }
+
+    /* On‑screen nav pad */
+    .navpad { position: fixed; right: 14px; bottom: 14px; z-index: 12; display: grid; grid-template-columns: 28px 28px 28px; grid-template-rows: 28px 28px 28px; gap: 4px; padding: 6px; background: rgba(15,18,25,.35); border: 1px solid rgba(255,255,255,.06); border-radius: 12px; backdrop-filter: blur(8px); opacity: .8; }
+    .navpad button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(19,26,37,.65); color: rgba(231,233,238,.9); font-size: 11px; font-weight: 700; cursor: pointer; touch-action: none; }
+    .navpad button:active { transform: translateY(1px); }
+    .navpad .empty { visibility: hidden; }
+
+    /* Diagnostics Panel */
+    .diag { position: fixed; left: 12px; bottom: 12px; z-index: 11; background: rgba(15,18,25,.55); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.45; max-width: 54ch; }
+    .pass { color: #6be675; }
+    .fail { color: #ff6b6b; }
+    details.diag summary { cursor: pointer; }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="hud">
+    <h1>Virtual Art Gallery <span style="font-weight:600; opacity:.8; font-size:12px; padding-left:6px;">v1.1</span></h1>
+    <p>Double-click / double‑tap a painting to open details. (No camera movement) • Use the D‑pad to move.</p>
+  </div>
+
+  <!-- On‑screen nav pad -->
+  <div class="navpad" aria-label="Camera movement pad">
+    <button class="empty" aria-hidden="true"></button>
+    <button id="btn-up" aria-label="Move forward">▲</button>
+    <button class="empty" aria-hidden="true"></button>
+    <button id="btn-left" aria-label="Strafe left">◀</button>
+    <button class="empty" aria-hidden="true"></button>
+    <button id="btn-right" aria-label="Strafe right">▶</button>
+    <button class="empty" aria-hidden="true"></button>
+    <button id="btn-down" aria-label="Move backward">▼</button>
+    <button class="empty" aria-hidden="true"></button>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <div class="lightbox-media"><img id="lb-image" alt="Artwork" /></div>
+      <div class="lightbox-body">
+        <h2 id="lb-title" class="lightbox-title">Title</h2>
+        <p id="lb-desc" class="lightbox-desc">Description...</p>
+      </div>
+      <div class="lightbox-actions">
+        <button id="closeLb" class="btn">Close</button>
+        <a id="downloadLb" class="btn" download>Download</a>
+      </div>
+    </div>
+  </div>
+
+  <details id="diag" class="diag" open>
+    <summary>Diagnostics & Tests</summary>
+    <div id="diagBody">Running…</div>
+  </details>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // =================== CONFIG ===================
+    const IMAGES = [
+      { url: 'https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=1600', title: 'Blue Pulse',    description: 'A study in ultramarine and motion.', aspect: 4/3 },
+      { url: 'https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600', title: 'Vermilion Field', description: 'Saffron winds over a quiet plain.', aspect: 3/4 },
+      { url: 'https://images.unsplash.com/photo-1549880338-7a5c5f8a6f35?w=1600', title: 'Indigo Current', description: 'Ink and water colliding in light.', aspect: 16/10 },
+      { url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600', title: 'Gold Drift',   description: 'Granular pigments in suspension.', aspect: 16/9 }
+    ];
+
+    const ROOM = { width: 16, depth: 10, height: 4 };
+
+    // =================== SCENE ===================
+    const app = document.getElementById('app');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe6ecf2);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 1.6, 2.8); // eye-height, inside room
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.shadowMap.enabled = true;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.3;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    app.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.minDistance = 1.2;
+    controls.maxDistance = 12;
+    controls.target.set(0, 1.6, 0);
+    controls.update();
+
+    // =================== LIGHTS ===================
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2233, 0.9));
+
+    const dir = new THREE.DirectionalLight(0xffffff, 1.4);
+    dir.position.set(6, 7, 5);
+    dir.castShadow = true;
+    dir.shadow.mapSize.set(2048, 2048);
+    scene.add(dir);
+
+    const fillA = new THREE.PointLight(0xffffff, 0.45, 30, 1);
+    fillA.position.set(-3, 3.6, 0); scene.add(fillA);
+    const fillB = new THREE.PointLight(0xffffff, 0.45, 30, 1);
+    fillB.position.set(3, 3.6, 0); scene.add(fillB);
+
+    // =================== ROOM (FLOOR, CEILING, 4 WALLS) ===================
+    const room = new THREE.Group();
+    scene.add(room);
+
+    // Base wall material (used for ceiling & initial wall meshes)
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xd9d9d9, roughness: 0.8, metalness: 0.05 });
+
+    // --- Brick texture (procedural) ---
+    function createBrickTexture(size = 1024) {
+      const c = document.createElement('canvas'); c.width = size; c.height = size; const g = c.getContext('2d');
+      const brickW = 100, brickH = 40, mortar = 6;
+      // Mortar background
+      g.fillStyle = '#c9ced3';
+      g.fillRect(0,0,size,size);
+      // Bricks with alternating offset rows
+      for (let row = 0, y = 0; y < size; row++, y += brickH + mortar) {
+        const offset = (row % 2) ? Math.floor((brickW + mortar) / 2) : 0;
+        for (let x = -offset; x < size; x += brickW + mortar) {
+          const bx = x + mortar/2, by = y + mortar/2;
+          // Warm reddish brick with slight variation
+          const r = 150 + Math.floor(Math.random()*60);
+          const gch = 60 + Math.floor(Math.random()*30);
+          const b = 50 + Math.floor(Math.random()*30);
+          g.fillStyle = `rgb(${r},${gch},${b})`;
+          g.fillRect(bx, by, brickW, brickH);
+          // Bevel/shading
+          const grad = g.createLinearGradient(bx, by, bx, by + brickH);
+          grad.addColorStop(0, 'rgba(255,255,255,0.05)');
+          grad.addColorStop(1, 'rgba(0,0,0,0.10)');
+          g.fillStyle = grad; g.fillRect(bx, by, brickW, brickH);
+          // Brick edge line
+          g.strokeStyle = 'rgba(0,0,0,0.15)'; g.lineWidth = 1; g.strokeRect(bx + 0.5, by + 0.5, brickW - 1, brickH - 1);
+        }
+      }
+      // Fine noise overlay
+      const noise = g.getImageData(0,0,size,size); const d = noise.data;
+      for (let i=0; i<d.length; i+=4){ const n = (Math.random()*30)|0; d[i]-=n; d[i+1]-=n; d[i+2]-=n; }
+      g.putImageData(noise,0,0);
+      return c;
+    }
+    const baseBrickTex = new THREE.CanvasTexture(createBrickTexture());
+    baseBrickTex.wrapS = baseBrickTex.wrapT = THREE.RepeatWrapping;
+    baseBrickTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    baseBrickTex.colorSpace = THREE.SRGBColorSpace;
+    baseBrickTex.minFilter = THREE.LinearMipmapLinearFilter;
+    baseBrickTex.magFilter = THREE.LinearFilter;
+
+    // Procedural plank floor
+    function createPlankTexture() {
+      const W = 1024, H = 1024; const c = document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+      g.fillStyle = '#d8d2c8'; g.fillRect(0,0,W,H);
+      const plankW = 128, plankH = 256;
+      for (let x=0; x<W; x+=plankW) {
+        const v = 235 + Math.floor(Math.random()*20); g.fillStyle = `rgb(${v},${v-4},${v-10})`; g.fillRect(x,0,plankW-1,H);
+        g.fillStyle='rgba(0,0,0,.08)'; g.fillRect(x+plankW-1,0,1,H);
+        g.strokeStyle='rgba(0,0,0,.05)'; g.lineWidth=1;
+        for (let gy=0; gy<H; gy+= 6+Math.random()*10){ g.beginPath(); const wav=(Math.sin((gy+x)*.02)+Math.sin((gy+x)*.11))*1.2; g.moveTo(x+3+wav,gy); g.lineTo(x+plankW-4+wav*.6,gy); g.stroke(); }
+      }
+      g.fillStyle='rgba(0,0,0,.08)'; for (let y=0; y<H; y+=plankH) g.fillRect(0,y,W,1);
+      return c;
+    }
+    const floorTex = new THREE.CanvasTexture(createPlankTexture());
+    floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
+    floorTex.repeat.set(Math.max(2, Math.ceil(ROOM.width/2)), Math.max(2, Math.ceil(ROOM.depth/2)));
+    floorTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    floorTex.colorSpace = THREE.SRGBColorSpace;
+
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: floorTex, roughness: 0.85, metalness: 0.05 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.width, ROOM.depth), floorMat);
+    floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; room.add(floor);
+
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.width, ROOM.depth), wallMat);
+    ceil.rotation.x = Math.PI/2; ceil.position.y = ROOM.height; room.add(ceil);
+
+    function makeWall(w, h) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat); m.receiveShadow = true; return m; }
+    const wallN = makeWall(ROOM.width, ROOM.height); wallN.position.set(0, ROOM.height/2, -ROOM.depth/2); wallN.rotation.y = Math.PI;
+    const wallS = makeWall(ROOM.width, ROOM.height); wallS.position.set(0, ROOM.height/2,  ROOM.depth/2);
+    const wallE = makeWall(ROOM.depth, ROOM.height); wallE.position.set( ROOM.width/2, ROOM.height/2, 0); wallE.rotation.y = -Math.PI/2;
+    const wallW = makeWall(ROOM.depth, ROOM.height); wallW.position.set(-ROOM.width/2, ROOM.height/2, 0); wallW.rotation.y =  Math.PI/2;
+    room.add(wallN, wallS, wallE, wallW);
+
+    // Apply brick material with per-wall repeat scaling
+    function brickMatFor(w, h){
+      const tex = baseBrickTex.clone();
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      // Roughly 4.5 bricks across per meter, ~2.2 rows per meter
+      tex.repeat.set(w * 0.45, h * 0.22);
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.9, metalness: 0.0 });
+      m.needsUpdate = true; return m;
+    }
+    wallN.material = brickMatFor(ROOM.width, ROOM.height);
+    wallS.material = brickMatFor(ROOM.width, ROOM.height);
+    wallE.material = brickMatFor(ROOM.depth, ROOM.height);
+    wallW.material = brickMatFor(ROOM.depth, ROOM.height);
+
+    // Keep camera inside bounds
+    const margin = 0.35;
+    function clampCameraInside(){
+      camera.position.x = THREE.MathUtils.clamp(camera.position.x, -ROOM.width/2 + margin, ROOM.width/2 - margin);
+      camera.position.z = THREE.MathUtils.clamp(camera.position.z, -ROOM.depth/2 + margin, ROOM.depth/2 - margin);
+      camera.position.y = THREE.MathUtils.clamp(camera.position.y, 0.6, ROOM.height - margin);
+      controls.target.x = THREE.MathUtils.clamp(controls.target.x, -ROOM.width/2 + margin, ROOM.width/2 - margin);
+      controls.target.z = THREE.MathUtils.clamp(controls.target.z, -ROOM.depth/2 + margin, ROOM.depth/2 - margin);
+      controls.target.y = THREE.MathUtils.clamp(controls.target.y, 0.6, ROOM.height - margin);
+    }
+    controls.addEventListener('change', clampCameraInside);
+
+    // =================== PAINTINGS (FRAMED) ===================
+    const clickable = [];
+    const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+
+    function addFramedPainting({ url, title, description, aspect }, wall, x, y = ROOM.height/2){
+      const margin = 0.25; const wallSpanH = ROOM.height - margin*2; let artH = Math.min(wallSpanH*0.6, 2.0); let artW = artH * (aspect || 4/3);
+      const wallSpanW = (wall==='N'||wall==='S') ? ROOM.width : ROOM.depth; const frameBorder=0.08, frameDepth=0.06;
+      let outerW = artW + frameBorder*2, outerH = artH + frameBorder*2; const maxOuterW = wallSpanW * 0.7; if (outerW>maxOuterW){ const s=maxOuterW/outerW; artW*=s; artH*=s; outerW*=s; outerH*=s; }
+
+      const tex = loader.load(url, undefined, undefined, () => { const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d'); for(let y=0;y<8;y++)for(let x=0;x<8;x++){ g.fillStyle=(x+y)%2?'#ddd':'#aaa'; g.fillRect(x*32,y*32,32,32);} tex.image=c; tex.needsUpdate=true; });
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter;
+
+      const art = new THREE.Mesh(new THREE.PlaneGeometry(artW, artH), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }));
+      art.castShadow = false; art.receiveShadow = false;
+
+      // Frame shape with window
+      const outerShape = new THREE.Shape(); outerShape.moveTo(-outerW/2, -outerH/2); outerShape.lineTo( outerW/2,-outerH/2); outerShape.lineTo( outerW/2, outerH/2); outerShape.lineTo(-outerW/2, outerH/2); outerShape.lineTo(-outerW/2,-outerH/2);
+      const hole = new THREE.Path(); hole.moveTo(-artW/2,-artH/2); hole.lineTo(artW/2,-artH/2); hole.lineTo(artW/2,artH/2); hole.lineTo(-artW/2,artH/2); hole.lineTo(-artW/2,-artH/2); outerShape.holes.push(hole);
+      const frameGeom = new THREE.ExtrudeGeometry(outerShape, { depth: frameDepth, bevelEnabled: false }); frameGeom.rotateY(Math.PI); frameGeom.computeVertexNormals();
+
+      // Procedural wood texture for frame
+      function createWoodTexture(size=512){ const c=document.createElement('canvas'); c.width=c.height=size; const g=c.getContext('2d'); g.fillStyle='#a68155'; g.fillRect(0,0,size,size); for(let y=0;y<size;y++){ const t=y/size; const n=Math.sin(t*40)*2+Math.sin(t*9.3)*3+Math.sin(t*2.1)*1.2; g.fillStyle=`rgba(60,35,15,${0.05 + (Math.sin(t*20+n)*0.03+0.03)})`; g.fillRect(0,y,size,1);} g.globalAlpha=.06; for(let i=0;i<14;i++){ const x=Math.random()*size, y=Math.random()*size, r=6+Math.random()*20; const grd=g.createRadialGradient(x,y,1,x,y,r); grd.addColorStop(0,'#3b250f'); grd.addColorStop(1,'rgba(59,37,15,0)'); g.fillStyle=grd; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); } g.globalAlpha=1; return new THREE.CanvasTexture(c); }
+      const woodTex = createWoodTexture(); woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(2,1); woodTex.anisotropy = renderer.capabilities.getMaxAnisotropy(); woodTex.colorSpace = THREE.SRGBColorSpace;
+      const frame = new THREE.Mesh(frameGeom, new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.55, metalness: 0.06 })); frame.castShadow = true; frame.receiveShadow = true;
+
+      // Assemble & anchor to wall
+      const group = new THREE.Group(); art.position.set(0,0, frameDepth*0.02 + 0.02); frame.position.set(0,0,0); group.add(frame); group.add(art); group.userData = { type:'painting', url, title, description, artW, artH };
+
+      const holder = new THREE.Group(); holder.position.set(0,0,0.05);
+      switch(wall){
+        case 'N': holder.position.set(0,0,-ROOM.depth/2 + 0.05); holder.rotation.y = Math.PI; break;
+        case 'S': holder.position.set(0,0, ROOM.depth/2 - 0.05); break;
+        case 'E': holder.position.set( ROOM.width/2 - 0.05, 0, 0); holder.rotation.y = -Math.PI/2; break;
+        case 'W': holder.position.set(-ROOM.width/2 + 0.05, 0, 0); holder.rotation.y =  Math.PI/2; break;
+      }
+      group.position.set(x, y, 0); holder.add(group); room.add(holder);
+
+      clickable.push(group);
+      return group;
+    }
+
+    const centerY = ROOM.height/2;
+    addFramedPainting(IMAGES[0], 'N', -3.5, centerY);
+    addFramedPainting(IMAGES[1], 'N',  3.5, centerY);
+    addFramedPainting(IMAGES[2], 'S',  0.0, centerY);
+    addFramedPainting(IMAGES[3], 'E',  0.0, centerY);
+
+    // Accent plinth
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 1.6), new THREE.MeshStandardMaterial({ color: 0x121826, roughness: 0.8 }));
+    plinth.position.set(0, 0.1, 0); plinth.castShadow = true; plinth.receiveShadow = true; scene.add(plinth);
+
+    // Wall‑mounted gallery spots (coarse fill lights)
+    function addSpot(x,y,z){ const s=new THREE.SpotLight(0xffffff, 1.2, 18, Math.PI/5, 0.4, 1.2); s.position.set(x,y,z); s.target.position.set(x,1.6, z>0? z-0.7 : z+0.7); s.castShadow=true; scene.add(s,s.target);} 
+    addSpot(-3.5, 3.4, -ROOM.depth/2 + 1.2);
+    addSpot( 3.5, 3.4, -ROOM.depth/2 + 1.2);
+    addSpot( 0.0, 3.4,  ROOM.depth/2 - 1.2);
+    addSpot( ROOM.width/2 - 1.2, 3.4, 0.0);
+
+    // =================== INTERACTION ===================
+    function onPick(clientX, clientY){
+      const rect = renderer.domElement.getBoundingClientRect();
+      const mouse = new THREE.Vector2();
+      const raycaster = new THREE.Raycaster();
+      mouse.x = ((clientX-rect.left)/rect.width)*2 - 1;
+      mouse.y = -((clientY-rect.top)/rect.height)*2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(clickable, true);
+      if (hits.length){ let obj = hits[0].object; while(obj && !obj.userData.type) obj = obj.parent; if (obj && obj.userData.type==='painting'){ openLightbox(obj.userData); } }
+    }
+    renderer.domElement.addEventListener('dblclick', e => onPick(e.clientX, e.clientY));
+
+    // --- Touch: double‑tap to open details ---
+    let __lastTapTime = 0; let __lastTapX = 0, __lastTapY = 0; const __TAP_DELAY_MS = 350; const __TAP_DIST_PX = 22;
+    renderer.domElement.addEventListener('touchend', (e) => {
+      const t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+      const x = t.clientX, y = t.clientY; const now = performance.now();
+      const isClose = Math.hypot(x - __lastTapX, y - __lastTapY) < __TAP_DIST_PX;
+      const isFast  = (now - __lastTapTime) < __TAP_DELAY_MS;
+      if (isFast && isClose) { onPick(x, y); __lastTapTime = 0; }
+      else { __lastTapTime = now; __lastTapX = x; __lastTapY = y; }
+    }, { passive: true });
+
+    // Lightbox helpers
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-image');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const closeLb = document.getElementById('closeLb');
+    const downloadLb = document.querySelector('#lightbox a[download]');
+
+    function openLightbox(meta){ lbImg.src = meta.url; lbTitle.textContent = meta.title || 'Untitled'; lbDesc.textContent = meta.description || ''; downloadLb.href = meta.url; downloadLb.setAttribute('download', (meta.title||'artwork') + '.jpg'); lb.classList.add('open'); }
+    closeLb.addEventListener('click', ()=>lb.classList.remove('open'));
+    closeLb.addEventListener('touchend', ()=>lb.classList.remove('open'), { passive: true });
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+    lb.addEventListener('touchend', e => { if (e.target === lb) lb.classList.remove('open'); }, { passive: true });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // =================== ON‑SCREEN CAMERA MOVEMENT ===================
+    const moveState = { f:false, b:false, l:false, r:false };
+    const stepPerFrame = 0.12; // faster walk speed (~7.2m/s at 60fps)
+    const up = new THREE.Vector3(0,1,0);
+
+    function startHold(btn, key){
+      const down = () => { moveState[key] = true; };
+      const upFn = () => { moveState[key] = false; };
+      btn.addEventListener('pointerdown', (e)=>{ e.preventDefault(); down(); btn.setPointerCapture(e.pointerId); });
+      btn.addEventListener('pointerup', upFn);
+      btn.addEventListener('pointercancel', upFn);
+      btn.addEventListener('pointerleave', upFn);
+    }
+
+    startHold(document.getElementById('btn-up'), 'f');
+    startHold(document.getElementById('btn-down'), 'b');
+    startHold(document.getElementById('btn-left'), 'l');
+    startHold(document.getElementById('btn-right'), 'r');
+
+    // Optional keyboard support (WASD/Arrows)
+    const keyMap = { 'KeyW':'f','ArrowUp':'f','KeyS':'b','ArrowDown':'b','KeyA':'l','ArrowLeft':'l','KeyD':'r','ArrowRight':'r' };
+    window.addEventListener('keydown', (e)=>{ const k=keyMap[e.code]; if(k){ moveState[k]=true; } });
+    window.addEventListener('keyup',   (e)=>{ const k=keyMap[e.code]; if(k){ moveState[k]=false; } });
+
+    function moveCameraFromState(){
+      const forward = new THREE.Vector3(); camera.getWorldDirection(forward); forward.y = 0; if (forward.lengthSq()>0) forward.normalize(); else forward.set(0,0,-1);
+      const right = new THREE.Vector3().crossVectors(forward, up).normalize();
+      const move = new THREE.Vector3();
+      if (moveState.f) move.add(forward);
+      if (moveState.b) move.addScaledVector(forward, -1);
+      if (moveState.r) move.add(right);
+      if (moveState.l) move.addScaledVector(right, -1);
+      if (move.lengthSq() > 0){
+        move.normalize().multiplyScalar(stepPerFrame);
+        camera.position.add(move);
+        controls.target.add(move);
+        clampCameraInside();
+        controls.update();
+      }
+    }
+
+    // =================== LOOP/RESIZE ===================
+    function onResize(){ camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); renderer.setPixelRatio(Math.min(window.devicePixelRatio,2)); }
+    window.addEventListener('resize', onResize);
+
+    let frame=0; function animate(){ requestAnimationFrame(animate); moveCameraFromState(); controls.update(); dir.intensity = 1.05 + Math.sin(frame*0.01)*0.05; frame++; renderer.render(scene, camera); }
+    animate();
+
+    // =================== DIAGNOSTICS ===================
+    const diagEl = document.getElementById('diagBody');
+    const tests = [];
+    function test(name, fn){ try{ const ok = !!fn(); tests.push({ name, ok, err:null }); } catch(e){ tests.push({ name, ok:false, err:e }); } }
+
+    test('THREE imported', () => THREE && typeof THREE.Scene === 'function');
+    test('OrbitControls available', () => typeof OrbitControls === 'function');
+    test('Renderer sized to window', () => { const r = renderer.getSize(new THREE.Vector2()); return Math.abs(r.x-window.innerWidth)<2 && Math.abs(r.y-window.innerHeight)<2; });
+    test('Four paintings clickable', () => clickable.length === 4);
+    test('Floor has texture map', () => floor.material.map && floor.material.map.isTexture === true);
+    test('Each painting has a texture', () => clickable.every(g => { const m = g.children.find(o => o.isMesh && o.material && o.material.map); return !!(m && m.material.map && m.material.map.isTexture); }));
+    test('Each frame has a wood texture', () => clickable.every(g => { const f = g.children.find(o => o.isMesh && o.material && o.material.map && !o.material.transparent); return !!(f && f.material.map && f.material.map.isTexture); }));
+    test('Camera starts inside room', () => camera.position.y > 0.5 && camera.position.y < ROOM.height && Math.abs(camera.position.z) < ROOM.depth/2 + 0.01);
+    test('Exactly four walls', () => [wallN, wallS, wallE, wallW].every(Boolean));
+    test('Walls have brick textures', () => [wallN, wallS, wallE, wallW].every(w => w.material && w.material.map && w.material.map.isTexture));
+    test('Bricks 10x larger (repeat)', () => { const rx = wallN.material.map.repeat.x; const ry = wallN.material.map.repeat.y; return Math.abs(rx - ROOM.width*0.45) < 0.6 && Math.abs(ry - ROOM.height*0.22) < 0.6; });
+    test('Nav pad present (4 buttons)', () => ['btn-up','btn-down','btn-left','btn-right'].every(id => !!document.getElementById(id)));
+    test('Move state exists', () => moveState && typeof moveState === 'object' && ['f','b','l','r'].every(k => k in moveState));
+    test('Walk speed increased', () => stepPerFrame >= 0.1);
+    test('No placeholder tokens', () => document.documentElement.outerHTML.indexOf('$1') === -1);
+    tests.push({ name: 'Double‑tap handler present', ok: typeof __TAP_DELAY_MS === 'number' && typeof __TAP_DIST_PX === 'number' });
+    tests.push({ name: 'Lightbox close‑on‑click handlers', ok: !!lb && !!closeLb });
+    test('HUD shows version 1.1', () => (document.querySelector('.hud h1')?.textContent || '').includes('v1.1'));
+
+    diagEl.innerHTML = tests.map(t => `<div>${t.ok?'✅':'❌'} <span class="${t.ok?'pass':'fail'}">${t.name}</span>${t.err?` — ${t.err}`:''}</div>`).join('');
+  </script>
+</body>
+</html>

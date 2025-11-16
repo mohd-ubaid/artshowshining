@@ -1,0 +1,192 @@
+[
+  {
+    "id": "exh-001",
+    "name": "Desert Light / Riyadh Art Week",
+    "status": "upcoming",
+    "startDate": "2025-11-12",
+    "endDate": "2025-11-18",
+    "venue": {
+      "name": "King Abdulaziz Center Annex",
+      "address": "Gallery Hall B, Diplomatic Quarter",
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "boothNumber": "B14"
+    },
+    "description": "Large-format mixed media works exploring heat shimmer, memory of dunes, and desert geometry.",
+    "artworks": [
+      {
+        "artworkId": "a3",
+        "title": "Coral Memory",
+        "medium": "Mixed media",
+        "dimensions": "90 x 90 cm",
+        "year": 2024,
+        "price": 18000,
+        "currency": "AED",
+        "forSale": true
+      },
+      {
+        "artworkId": "a1",
+        "title": "Desert Bloom",
+        "medium": "Acrylic on canvas",
+        "dimensions": "80 x 60 cm",
+        "year": 2023,
+        "price": 9500,
+        "currency": "AED",
+        "forSale": true
+      }
+    ],
+    "checklist": [
+      { "item": "Original artworks", "done": false },
+      { "item": "Certificates of authenticity", "done": false },
+      { "item": "Hanging hardware / hooks / wire / tape", "done": false },
+      { "item": "iPad with portfolio slideshow", "done": true },
+      { "item": "Receipt book / POS device", "done": false },
+      { "item": "Lighting spares / extension cords", "done": false }
+    ],
+    "marketing": {
+      "brochures": {
+        "needed": 150,
+        "file": "/files/brochure-desert-light-v3.pdf"
+      },
+      "businessCards": {
+        "needed": 200,
+        "designFile": "/files/bizcard-artist-front-back.ai"
+      },
+      "rollupBanner": {
+        "required": true,
+        "notes": "90x200cm matte, QR code to Instagram"
+      },
+      "socialCampaign": {
+        "hasReelsPlan": true,
+        "hashtags": ["#DesertLight", "#RiyadhArtWeek", "#GulfContemporary"]
+      }
+    },
+    "notes": "VIP preview night with collectors on Nov 12 at 19:00. Bring square reader and cash float."
+  },
+  {
+    "id": "exh-002",
+    "name": "Coastal Echoes / Abu Dhabi Art Fair",
+    "status": "upcoming",
+    "startDate": "2026-02-03",
+    "endDate": "2026-02-07",
+    "venue": {
+      "name": "ADAF Waterfront Pavilion",
+      "address": "Marina Exhibition Quay",
+      "city": "Abu Dhabi",
+      "country": "UAE",
+      "boothNumber": "C07"
+    },
+    "description": "Marine textures, coral decay, and memory of shoreline structures interpreted through layered paint and resin.",
+    "artworks": [
+      {
+        "artworkId": "a8",
+        "title": "Dhow Sails",
+        "medium": "Acrylic on canvas",
+        "dimensions": "110 x 90 cm",
+        "year": 2024,
+        "price": 22000,
+        "currency": "AED",
+        "forSale": true
+      },
+      {
+        "artworkId": "a20",
+        "title": "Red Crescent",
+        "medium": "Mixed media",
+        "dimensions": "120 x 80 cm",
+        "year": 2024,
+        "price": 27000,
+        "currency": "AED",
+        "forSale": false
+      }
+    ],
+    "checklist": [
+      { "item": "Resin-safe crates / foam corners", "done": false },
+      { "item": "Printed price list (laminated)", "done": false },
+      { "item": "White gloves", "done": true },
+      { "item": "Artist statement printout A3", "done": true },
+      { "item": "Inventory sheet for customs", "done": false }
+    ],
+    "marketing": {
+      "brochures": {
+        "needed": 250,
+        "file": "/files/brochure-coastal-echoes.pdf"
+      },
+      "businessCards": {
+        "needed": 300,
+        "designFile": "/files/bizcard-artist-front-back.ai"
+      },
+      "rollupBanner": {
+        "required": true,
+        "notes": "Water/reef visual, mention sustainable sourcing"
+      },
+      "socialCampaign": {
+        "hasReelsPlan": false,
+        "hashtags": ["#AbuDhabiArt", "#MarineTextures"]
+      }
+    },
+    "notes": "Ask fair if wall drilling allowed or only hanging rails."
+  },
+  {
+    "id": "exh-003",
+    "name": "Heat Map / Dubai Private Showing",
+    "status": "past",
+    "startDate": "2025-08-22",
+    "endDate": "2025-08-22",
+    "venue": {
+      "name": "Private Majlis @ Al Barari",
+      "address": "Al Barari Residence",
+      "city": "Dubai",
+      "country": "UAE",
+      "boothNumber": null
+    },
+    "description": "One-evening invite-only preview focused on large-format heat shimmer studies before Riyadh showing.",
+    "artworks": [
+      {
+        "artworkId": "a15",
+        "title": "Mirage",
+        "medium": "Gouache on paper",
+        "dimensions": "80 x 50 cm",
+        "year": 2019,
+        "price": 12000,
+        "currency": "AED",
+        "forSale": true
+      },
+      {
+        "artworkId": "a16",
+        "title": "Stone Courtyard",
+        "medium": "Acrylic on canvas",
+        "dimensions": "70 x 50 cm",
+        "year": 2022,
+        "price": 14000,
+        "currency": "AED",
+        "forSale": true
+      }
+    ],
+    "checklist": [
+      { "item": "Champagne / water service", "done": true },
+      { "item": "Guest list printout @ door", "done": true },
+      { "item": "Red dots for sold stickers", "done": true },
+      { "item": "Spare hanging wire", "done": false },
+      { "item": "Portable spotlight heads", "done": true }
+    ],
+    "marketing": {
+      "brochures": {
+        "needed": 40,
+        "file": "/files/invite-heatmap.pdf"
+      },
+      "businessCards": {
+        "needed": 75,
+        "designFile": "/files/bizcard-artist-front-back.ai"
+      },
+      "rollupBanner": {
+        "required": false,
+        "notes": "Not used for private showing"
+      },
+      "socialCampaign": {
+        "hasReelsPlan": false,
+        "hashtags": ["#DubaiArtScene", "#MajlisShowcase"]
+      }
+    },
+    "notes": "Sold 3 pieces. Follow up with 2 serious buyers for Riyadh VIP night."
+  }
+]
